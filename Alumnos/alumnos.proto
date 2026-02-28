@@ -1,0 +1,72 @@
+    syntax = "proto3";
+
+    package alumnos;
+
+
+    service AlumnoService{
+        rpc CrearAlumno(Alumno) returns(RespuestaAlumno);
+        rpc ObtenerAlumno(SolicitudAlumno) returns(Alumno);
+        rpc ActualizarAlumno(Alumno) returns(RespuestaAlumno);
+        rpc EliminarAlumno(SolicitudAlumno) returns(RespuestaAlumno);
+        rpc ListarAlumnos(VacioRequest) returns(ListaAlumnos);
+    }
+    
+    message Alumno{
+        int32 matricula = 1;
+        string nombre = 2;
+        int32 edad = 3;
+        bool estatus = 4;
+        repeated double calificaciones = 5;
+
+        Direccion direccion = 6;
+        Contacto contacto = 7;
+        Inscripcion inscripcion = 8;
+        Promedio promedio = 9;    
+    }
+
+    message RespuestaAlumno{
+        bool exito = 1;
+        string mensaje = 2;
+    }
+
+    message SolicitudAlumno{
+        int32 matricula = 1;
+    }
+
+    message ListaAlumnos{
+        repeated Alumno alumnos = 1;
+    }
+
+    message VacioRequest{
+
+    }
+
+    
+/* Objetos embebidos */
+
+    message Direccion{
+        string calle = 1;
+        int32 numero = 2;
+        string colonia = 3;
+        string ciudad = 4;
+        string estado = 5;
+        int32 cp = 6;
+    }
+
+    message Contacto {
+        string email = 1;
+        string telefono = 2; 
+    }
+
+    message Inscripcion {
+        string carrera = 1;
+        int32 semestre = 2;
+        int32 anioIngreso = 3;
+    }
+
+    message Promedio {
+        double valor = 1;
+        int32 totalMaterias = 2;
+    }
+
+
